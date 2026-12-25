@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- نسخة تجريبية: السطر اللي جاي بيمنع جوجل يعرض الموقع. هيتشال يوم الإطلاق -->
+<meta name="robots" content="noindex">
+<title>العطور — طَيف</title>
+<meta name="description" content="كل عطور طَيف: اختار بالإحساس — هادي، دافي، فريش، ليلي.">
+<meta property="og:image" content="https://k76j7fq9mn-jpg.github.io/tayf/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0A0908">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop" data-title="shop.title">
+<header id="site-header"></header>
+<main id="main">
+  <header class="page-hero">
+    <div class="page-hero-media"><video muted loop playsinline preload="none" data-autoplay poster="assets/media/smoke.jpg" aria-hidden="true"><source src="assets/media/smoke.mp4" type="video/mp4"></video></div>
+    <div class="wrap page-hero-in">
+      <p class="eyebrow" dir="ltr">Les Parfums</p>
+      <h1 class="display" data-i18n="shop.title">العطور</h1>
+      <p class="page-hero-sub" data-i18n="shop.sub"></p>
+    </div>
+  </header>
+  <div class="wrap">
+  <div class="shop-tools">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="eyebrow" style="min-width:56px" data-i18n="shop.mood"></span><div id="moodChips" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="eyebrow" style="min-width:56px" data-i18n="shop.gender"></span><div id="genderChips" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span id="shopCount" class="muted" aria-live="polite"></span>
+      <label style="display:flex;align-items:center;gap:8px;font-size:15px"><span data-i18n="shop.sort"></span>
+        <select id="sort" style="font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></select></label>
+    </div>
+  </div>
+  <div class="grid" id="shopGrid" style="padding-bottom:72px"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

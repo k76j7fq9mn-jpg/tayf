@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الطلبات — طَيف</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.adm-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.stat b{display:block;font-size:26px;font-weight:600}
+.orders{display:flex;flex-direction:column;gap:12px;padding-bottom:64px}
+.order{background:var(--card);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+.order h3{margin:0;font-size:17px;direction:ltr;text-align:start;font-family:var(--f-lat);letter-spacing:.06em}
+.order .items{white-space:pre-line}
+.order select{font:inherit;padding:8px 10px;border:1px solid var(--line);background:#fff;color:#26211D}
+.order .k{display:block;font-size:13px;color:var(--muted)}
+.st-new{border-inline-start:4px solid #7A6450}
+.login{max-width:420px;margin:72px auto;display:flex;flex-direction:column;gap:12px}
+.msg{padding:12px 14px;background:var(--surface)}
+.msg.err{background:#F3DCD6;color:#6E2A1E}
+</style>
+</head>
+<body class="light">
+<main id="main" class="wrap">
+  <div class="adm-head">
+    <a class="logo" href="index.html" style="align-items:flex-start"><span class="logo-ar">طَيف</span><span class="logo-en">TAYF</span></a>
+    <h1 style="margin:0;font-size:22px">لوحة الطلبات</h1>
+    <div style="display:flex;gap:8px"><button class="btn btn-outline" id="refresh" hidden>تحديث</button><button class="text-btn" id="logout" hidden>خروج</button></div>
+  </div>
+  <div id="app"></div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
