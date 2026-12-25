@@ -13,9 +13,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TAYF">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TAYF","alternateName":"طَيف","url":"https://k76j7fq9mn-jpg.github.io/tayf/","logo":"https://k76j7fq9mn-jpg.github.io/tayf/assets/img/favicon.svg","contactPoint":{"@type":"ContactPoint","telephone":"+201018591535","contactType":"customer service","availableLanguage":["ar","en"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TAYF","alternateName":"طَيف","url":"https://k76j7fq9mn-jpg.github.io/tayf/","logo":"https://k76j7fq9mn-jpg.github.io/tayf/assets/img/icon-512.png","contactPoint":{"@type":"ContactPoint","telephone":"+201018591535","contactType":"customer service","availableLanguage":["ar","en"]}}</script>
 <meta name="theme-color" content="#0A0908">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&display=swap">
@@ -78,10 +79,21 @@
     <div class="sec-head reveal">
       <p class="eyebrow" dir="ltr">Les Signatures</p>
       <h2 class="display" id="sigTitle" data-i18n="home.sig.title">المجموعة</h2>
-      <p data-i18n="home.sig.text"></p>
+      <p id="sigText" data-i18n="home.sig.text"></p>
     </div>
     <div class="grid grid-4" id="best"></div>
     <div style="text-align:center;margin-top:44px"><a class="text-link" href="shop.html" data-i18n="home.all">كل العطور</a></div>
+  </div>
+</section>
+
+<section class="section" id="new" style="padding-top:0" aria-labelledby="newTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow" dir="ltr">Nouveautés</p>
+      <h2 class="display" id="newTitle" data-i18n="home.new.title">جديد</h2>
+      <p data-i18n="home.new.text"></p>
+    </div>
+    <div class="grid grid-4" id="newGrid"></div>
   </div>
 </section>
 
@@ -154,18 +166,40 @@
       <div class="disc-list" id="discNames"></div>
       <span class="disc-price" id="discPrice"></span>
       <a class="btn" style="align-self:flex-start" href="discovery.html" data-i18n="home.disc.cta"></a>
+      <a class="text-link" style="align-self:flex-start" href="discovery.html#build" data-i18n="mega.build"></a>
     </div>
   </div>
 </section>
 
-<section class="gift is-night" id="gift" aria-labelledby="giftTitle">
+<section class="section wrap" id="tales" style="padding-top:0" aria-labelledby="taleTitle">
+  <div class="sec-head reveal"><p class="eyebrow" dir="ltr">Petites Histoires</p><h2 class="display" id="taleTitle" data-i18n="tale.head"></h2></div>
+  <div class="tales">
+    <article class="tale is-night reveal"><video muted loop playsinline preload="none" data-autoplay poster="assets/media/act-oud.jpg" aria-hidden="true"><source src="assets/media/act-oud.mp4" type="video/mp4"></video>
+      <div><h3 data-i18n="tale.1.t"></h3><p data-i18n-html="tale.1"></p><a class="text-link" href="shop.html?mood=night" data-i18n="tale.1.go"></a></div></article>
+    <article class="tale is-night reveal" style="--d:.12s"><video muted loop playsinline preload="none" data-autoplay poster="assets/media/p-pluie.jpg" aria-hidden="true"><source src="assets/media/rain.mp4" type="video/mp4"></video>
+      <div><h3 data-i18n="tale.2.t"></h3><p data-i18n-html="tale.2"></p><a class="text-link" href="shop.html?mood=warm" data-i18n="tale.2.go"></a></div></article>
+  </div>
+</section>
+
+<section class="gift is-night" id="cadeau" aria-labelledby="giftTitle">
   <img src="assets/media/bg-goldfluid.jpg" alt="" loading="lazy">
   <div class="wrap"><div class="gift-in reveal">
     <p class="eyebrow" dir="ltr">L'Art du Cadeau</p>
     <h2 class="display" id="giftTitle" data-i18n="home.gift.title"></h2>
     <p data-i18n="home.gift.text"></p>
-    <a class="btn btn-outline" style="align-self:flex-start" href="shop.html" data-i18n="home.gift.cta"></a>
+    <a class="btn btn-outline" style="align-self:flex-start" href="gift.html" data-i18n="home.gift.cta"></a>
   </div></div>
+</section>
+
+<section class="close" id="close" aria-labelledby="closeTitle">
+  <div class="wrap close-in">
+    <div><h2 class="display" id="closeTitle" data-i18n="close.title"></h2><p data-i18n="close.text"></p></div>
+    <form id="closeForm" novalidate>
+      <label class="sr-only" for="closePhone" data-i18n="co.phone"></label>
+      <div class="close-row"><input id="closePhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01XXXXXXXXX" aria-describedby="closeSt"><button class="btn" type="submit" data-i18n="close.cta"></button></div>
+      <p id="closeSt" role="status" aria-live="polite"></p><p class="muted" data-i18n="close.note"></p>
+    </form>
+  </div>
 </section>
 
 </main>

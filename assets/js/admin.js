@@ -102,6 +102,9 @@
       '<div><span class="k">الطلب</span><span class="items">' + esc(o.items) + "</span></div>" +
       '<div><span class="k">الإجمالي</span><b>' + money(o.total) + "</b>" + (o.shipping === "" ? ' <span class="muted" style="font-size:13px">+ الشحن</span>' : "") + "</div>" +
       (o.gift ? '<div><span class="k">هدية لـ</span>' + esc(o.gift_to) + (o.card_message ? '<br><span class="muted">الكارت: ' + esc(o.card_message) + "</span>" : "") + "</div>" : "") +
+      (o.free_samples ? '<div><span class="k">العينتين الببلاش</span>' + esc(o.free_samples) + "</div>" : "") +
+      (o.gift_wrap ? '<div><span class="k">تغليف هدية</span>أيوه</div>' : "") +
+      (o.coupon ? '<div><span class="k">كود خصم</span><span dir="ltr">' + esc(o.coupon) + "</span></div>" : "") +
       (o.notes ? '<div><span class="k">ملاحظات</span>' + esc(o.notes) + "</div>" : "") + "</article>";
   }
 
@@ -120,14 +123,20 @@
   function textField(i, name, label, v, ltr) {
     return '<div><label class="k" for="' + name + "-" + i + '">' + label + '</label><textarea id="' + name + "-" + i + '" name="' + name + '"' + (ltr ? ' dir="ltr"' : "") + ">" + esc(v) + "</textarea></div>";
   }
+  var BADGES = [["", "من غير علامة"], ["best", "الأكثر مبيعًا"], ["new", "جديد"], ["limited", "إصدار محدود"]];
+  function badgeField(i, v) {
+    return '<div><label class="k" for="badge-' + i + '">العلامة على الكارت</label><select id="badge-' + i + '" name="badge">' + BADGES.map(function (b) {
+      return '<option value="' + b[0] + '"' + (String(v || "") === b[0] ? " selected" : "") + ">" + b[1] + "</option>";
+    }).join("") + "</select></div>";
+  }
   function scentCard(r, i) {
     var id = String(r.id).trim(), isSet = id === "discovery-set";
-    var title = isSet ? '<span>طقم الاكتشاف</span>' : '<span class="latin">' + esc(r.name_en || r.name_ar) + "</span>" + (r.name_ar && r.name_en ? ' <span class="muted">· ' + esc(r.name_ar) + "</span>" : "");
+    var title = isSet ? '<span>طقم التجربة</span>' : '<span class="latin">' + esc(r.name_en || r.name_ar) + "</span>" + (r.name_ar && r.name_en ? ' <span class="muted">· ' + esc(r.name_ar) + "</span>" : "");
     var img = r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy">' : '<span class="ph" aria-hidden="true"></span>';
     var avail = r.available === "" || r.available == null ? true : yes(r.available);
     return '<form class="scent adm" data-i="' + i + '" novalidate>' + img + "<h3>" + title + '</h3><div class="body">' +
       '<div class="fields">' + numField(i, "price_50", isSet ? "سعر الطقم (ج.م)" : "سعر ٥٠ مل (ج.م)", r.price_50) +
-      (isSet ? "" : numField(i, "price_100", "سعر ١٠٠ مل (ج.م)", r.price_100)) + "</div>" +
+      (isSet ? "" : numField(i, "price_100", "سعر ١٠٠ مل (ج.م)", r.price_100) + numField(i, "price_10", "سعر ١٠ مل (ج.م)", r.price_10) + numField(i, "price_refill", "إعادة تعبئة ٥٠ مل (ج.م)", r.price_refill) + badgeField(i, r.badge)) + "</div>" +
       '<div class="checks">' + checkField(i, "available", "متاح للطلب", avail) +
       (isSet ? "" : checkField(i, "featured", "مميز (بيظهر الأول في صفحة العطور)", yes(r.featured)) +
         checkField(i, "spotlight", "«في الضوء» في الرئيسية (عطر واحد بس)", yes(r.spotlight))) + "</div>" +
@@ -140,7 +149,7 @@
     var id = String(r.id).trim(), isSet = id === "discovery-set", st = f.querySelector(".st"), btn = f.querySelector("button[type=submit]");
     var fields = {}, bad = $all("input[type=number]").filter(function (el) { return el.form === f && el.validity.badInput; })[0];
     if (bad) { st.className = "st err"; st.textContent = "السعر مكتوب غلط: أرقام بس."; bad.focus(); return; }
-    ["price_50", "price_100", "available", "featured", "spotlight", "desc_ar", "desc_en"].forEach(function (n) {
+    ["price_50", "price_100", "price_10", "price_refill", "badge", "available", "featured", "spotlight", "desc_ar", "desc_en"].forEach(function (n) {
       var el = f.elements[n]; if (!el) return;
       fields[n] = el.type === "checkbox" ? el.checked : el.value.trim();
     });

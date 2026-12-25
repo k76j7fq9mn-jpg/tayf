@@ -7,6 +7,10 @@
    gender: men | women | unisex  ·  bottle: square مربعة (رجالي) | round مدورة (حريمي)
    longevity / sillage: من 1 لـ 5 (الثبات / الفوحان)
    img: صورة الكارت  ·  video: فيديو قصير بيشتغل لما الماوس يقف على الكارت (اختياري)
+   badge: best الأكثر مبيعًا | new جديد | limited إصدار محدود | "" من غير علامة. (best تتحط بعد ما يبقى فيه مبيعات فعلًا)
+   imgBottle: صورة الزجاجة على خلفية فاتحة  ·  imgBox: الزجاجة مع العلبة (فاضية = بيظهر مكان الصورة)
+   price10: سعر حجم ١٠ مل  ·  priceRefill: سعر إعادة التعبئة ٥٠ مل  (null = بيظهر [X])
+   «مستوحى من» (inspired_by) مكانه في شيت Google بس. ما تكتبوش هنا: الملف ده أي حد يقدر يشوفه.
    الصور والفيديوهات مجانية من Pexels (مسموح استخدامها تجاريًا) — شوف assets/media/CREDITS.txt */
 window.TAYF_PRODUCTS = [
   {
@@ -21,6 +25,10 @@ window.TAYF_PRODUCTS = [
     longevity: 5, sillage: 5,
     sizes: [{ ml: 50, price: 1150 }, { ml: 100, price: 1750 }],
     img: "assets/media/p-oud.jpg", video: "assets/media/incense.mp4",
+    badge: "", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "في بيوت كتير، البخور هو أول حاجة بتقولك إن فيه ناس عزيزة جاية. من اللحظة دي جه «العود المدخّن»: باب بيتفتح، ودخان هادي بيسبق أصحاب البيت.",
+    storyEn: "In many homes, incense is the first sign that dear guests are coming. Oud Fumé starts there: a door opens, and a quiet smoke arrives before the hosts do.",
     color: "#6B5440", layerWith: "rose-lanterne", featured: true, available: true
   },
   {
@@ -35,6 +43,10 @@ window.TAYF_PRODUCTS = [
     longevity: 5, sillage: 4,
     sizes: [{ ml: 50, price: 1100 }, { ml: 100, price: 1650 }],
     img: "assets/media/p-sultan.jpg", video: "assets/media/act-oud.mp4", focus: "38% 50%",
+    badge: "", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "صندوق خشب محدش فتحه من سنين، وجواه توابل وتبغ وعسل. «سلطان نص الليل» هو لحظة ما الصندوق يتفتح والأوضة كلها تسكت.",
+    storyEn: "A wooden chest nobody has opened for years, holding spice, tobacco and honey. Sultan de Minuit is the moment it opens and the whole room goes quiet.",
     color: "#8A5A35", layerWith: "ambre-soie", featured: true, available: true
   },
   {
@@ -49,6 +61,10 @@ window.TAYF_PRODUCTS = [
     longevity: 4, sillage: 3,
     sizes: [{ ml: 50, price: 1000 }, { ml: 100, price: 1500 }],
     img: "assets/media/p-bois.jpg", video: "assets/media/sun.mp4",
+    badge: "new", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "ضل شجرة كبيرة في عز الضهر: خشب دافي من الشمس وتراب نضيف. «خشب الظل» هو الراحة اللي بتحسها أول ما تقعد تحتها.",
+    storyEn: "The shade of an old tree at high noon: sun-warmed wood and clean earth. Bois d'Ombre is the relief of sitting down beneath it.",
     color: "#B08A4E", layerWith: "jasmin-or", featured: false, available: true
   },
   {
@@ -63,6 +79,10 @@ window.TAYF_PRODUCTS = [
     longevity: 3, sillage: 3,
     sizes: [{ ml: 50, price: 900 }, { ml: 100, price: 1350 }],
     img: "assets/media/p-pluie.jpg", video: "assets/media/rain.mp4",
+    badge: "new", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "أول نقطة مطر على أسفلت سخن، والناس بتفتح الشبابيك. «مطر العاصفة» ماسك الدقيقة دي بالظبط، قبل ما الدنيا تنشف.",
+    storyEn: "The first drop of rain on hot asphalt, and windows opening all along the street. Pluie d'Orage holds that exact minute before everything dries.",
     color: "#8FA7A3", layerWith: "bois-ombre", featured: false, available: true
   },
   {
@@ -77,6 +97,10 @@ window.TAYF_PRODUCTS = [
     longevity: 4, sillage: 4,
     sizes: [{ ml: 50, price: 1050 }, { ml: 100, price: 1550 }],
     img: "assets/media/p-rose.jpg", video: "assets/media/rosewater.mp4", focus: "24% 50%",
+    badge: "", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "جنينة بالليل وفانوس واحد منوّر على وردة بيضا. «وردة الفانوس» رومانسية من غير كلام كتير.",
+    storyEn: "A garden at night, one lantern lighting one white rose. Rose Lanterne is romance that doesn't need many words.",
     color: "#D9B7B0", layerWith: "oud-fume", featured: true, available: true
   },
   {
@@ -91,6 +115,10 @@ window.TAYF_PRODUCTS = [
     longevity: 3, sillage: 3,
     sizes: [{ ml: 50, price: 950 }, { ml: 100, price: 1450 }],
     img: "assets/media/p-jasmin.jpg", video: "assets/media/petals.mp4",
+    badge: "new", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "عقد فل من إشارة مرور في ليلة صيف. «ياسمين الدهب» هو الريحة اللي بتفضل في العربية بعد ما العقد يدبل.",
+    storyEn: "A jasmine necklace bought at a traffic light on a summer night. Jasmin d'Or is the scent that stays in the car after the flowers fade.",
     color: "#E8DFC8", layerWith: "vanille-celeste", featured: false, available: true
   },
   {
@@ -105,6 +133,10 @@ window.TAYF_PRODUCTS = [
     longevity: 4, sillage: 4,
     sizes: [{ ml: 50, price: 1000 }, { ml: 100, price: 1500 }],
     img: "assets/media/p-vanille.jpg", video: "assets/media/cream-silk.mp4",
+    badge: "new", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "مطبخ دافي، ولوز بيتحمّص، وحد بيقولك «دوق دي». «الفانيليا السماوية» هي الحضن اللي بييجي بعدها.",
+    storyEn: "A warm kitchen, almonds toasting, someone saying “taste this”. Vanille Céleste is the hug that comes after.",
     color: "#D8C3A0", layerWith: "jasmin-or", featured: false, available: true
   },
   {
@@ -119,16 +151,24 @@ window.TAYF_PRODUCTS = [
     longevity: 5, sillage: 4,
     sizes: [{ ml: 50, price: 1100 }, { ml: 100, price: 1650 }],
     img: "assets/media/p-ambre.jpg", video: "assets/media/gold.mp4",
+    badge: "", imgBottle: "", imgBox: "",
+    price10: null, priceRefill: null, ingredientsAr: "", ingredientsEn: "",
+    storyAr: "نور العصر لما يدخل من الشباك ويلمس شال حرير. «عنبر الحرير» هو اللون الدهبي ده، بس على الجلد.",
+    storyEn: "Late afternoon light through a window, touching a silk shawl. Ambre Soie is that gold, only on skin.",
     color: "#C9A24E", layerWith: "sultan-minuit", featured: true, spotlight: true, available: true
   }
 ];
 
-/* طقم الاكتشاف: عينات صغيرة من كل العطور */
+/* طقم التجربة: عينات صغيرة من كل العطور */
 window.TAYF_DISCOVERY = {
   id: "discovery-set",
-  nameAr: "طقم الاكتشاف", nameEn: "Discovery Set",
+  nameAr: "طقم التجربة", nameEn: "Discovery Set",
   descAr: "عينة ٢ مل من كل عطر في علبة واحدة. جرّب براحتك في البيت، واختار عطرك وإنت متأكد.",
   descEn: "A 2 ml sample of every scent in one box. Try them at home and choose with confidence.",
   price: 350,
   available: true
 };
+
+/* تقييمات العملاء الحقيقيين بس. طول ما العطر مالوش تقييمات، مكانها مش بيظهر خالص.
+   مثال للشكل:  "oud-fume": [{ name: "…", stars: 5, text: "…", date: "2027-01-15", photo: "" }] */
+window.TAYF_REVIEWS = {};
