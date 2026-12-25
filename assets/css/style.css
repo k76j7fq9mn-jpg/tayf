@@ -413,10 +413,6 @@ html[lang=en] .q-title{font-family:var(--f-lat);font-weight:400}
 }
 
 /* لوحة الطلبات: فاتحة وبسيطة للشغل */
-body.light{--bg:#F5F1EA;--bg-2:#EDE6DA;--surface:#EAE2D6;--card:#FBF8F3;--raise:#E4DACC;--ink:#26211D;--ink-2:#3A332D;--muted:#635A50;--line:#D8CEC0;--line-2:#B8AB99;--gold:#7A6450;--gold-hi:#26211D}
-body.light::after{display:none}
-body.light .btn{background:#26211D;color:#F5F1EA}
-body.light .btn-outline{background:transparent;color:#26211D;border-color:#26211D}
 
 /* ===== جولة ٢: الافتتاحية · الحروف بالفيديو · كروت 3D · العناوين كلمة كلمة · المؤشر الدهبي ===== */
 html:not(.no-intro) .hero-brand{--hd:2.7s}

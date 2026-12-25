@@ -4,36 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>لوحة الطلبات — طَيف</title>
+<title>لوحة التحكم — طَيف</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-.adm-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+/* لوحة التحكم: نفس ألوان الموقع (أسود ودهبي)، ومعمولة تتفتح من الموبايل */
+body.adm{color-scheme:dark}
+body.adm::after{display:none}
+.adm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+.adm-head .logo{align-items:flex-start}
+.adm-head .logo-en{font-size:24px}
+.adm-head h1{margin:0;font-size:18px;font-weight:400;color:var(--ink-2)}
+.adm-acts{display:flex;gap:8px;align-items:center}
+.adm-tabs{display:flex;gap:8px;margin:20px 0 4px;flex-wrap:wrap}
+.adm-tabs button{min-height:44px;padding:8px 22px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.adm-tabs button[aria-pressed=true]{background:var(--gold-grad);color:#16120D;border-color:transparent;font-weight:500}
+.adm input,.adm select,.adm textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink)}
+.adm textarea{min-height:110px;resize:vertical;line-height:1.8}
+.adm input:focus,.adm select:focus,.adm textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.k{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:20px 0}
 .stat{background:var(--card);border:1px solid var(--line);padding:16px 18px}
-.stat b{display:block;font-size:26px;font-weight:600}
-.orders{display:flex;flex-direction:column;gap:12px;padding-bottom:64px}
-.order{background:var(--card);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
-.order h3{margin:0;font-size:17px;direction:ltr;text-align:start;font-family:var(--f-lat);letter-spacing:.06em}
-.order .items{white-space:pre-line}
-.order select{font:inherit;padding:8px 10px;border:1px solid var(--line);background:#fff;color:#26211D}
-.order .k{display:block;font-size:13px;color:var(--muted)}
-.st-new{border-inline-start:4px solid #7A6450}
+.stat b{display:block;margin-top:4px;font-size:26px;font-weight:500;color:var(--gold-hi)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools .search{margin-inline-start:auto;flex:1 1 260px;max-width:360px}
+.orders,.scents{display:flex;flex-direction:column;gap:12px;padding-bottom:72px}
+.order{background:var(--card);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 24px}
+.order h3{margin:0;font-size:17px;font-weight:500;direction:ltr;text-align:start;font-family:var(--f-lat);letter-spacing:.06em;color:var(--gold-hi)}
+.order .items{display:block;white-space:pre-line;unicode-bidi:plaintext;text-align:right}
+.order a{color:var(--gold-hi)}
+.st-new{border-inline-start:3px solid var(--gold)}
 .login{max-width:420px;margin:72px auto;display:flex;flex-direction:column;gap:12px}
-.msg{padding:12px 14px;background:var(--surface)}
-.msg.err{background:#F3DCD6;color:#6E2A1E}
+.msg{margin:0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);line-height:1.8}
+.msg.err{background:rgba(150,52,36,.16);border-color:rgba(214,110,90,.5);color:#F3C9BD}
+.scent{background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 18px;padding:16px;transition:border-color .3s}
+.scent.dirty{border-color:var(--gold)}
+.scent > img,.scent > .ph{position:static;grid-row:1/3;width:96px;height:120px;object-fit:cover;display:block;background:var(--surface)}
+.scent h3{margin:0 0 14px;font-size:22px;font-weight:400}
+.scent h3 .muted{font-size:16px;font-family:var(--f-ar)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 4px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;accent-color:#D4AF6A;margin:0;flex:none}
+.scent details{margin-top:6px;border-top:1px solid var(--line)}
+.scent summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--gold-hi)}
+.scent summary::before{content:"+";width:14px;text-align:center}
+.scent details[open] summary::before{content:"−"}
+.scent details .fields{grid-template-columns:1fr;padding-bottom:8px}
+.save{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.save .btn{min-width:140px}
+.st{font-size:14px;color:var(--muted)}
+.st.ok{color:#B9D9A8}
+.st.err{color:#F3C9BD}
+.note{margin:20px 0 16px}
+@media (max-width:620px){
+  .adm-head{gap:10px;padding-block:14px}
+  .adm-head h1{display:none}
+  .adm-acts .btn{min-height:44px;padding:8px 16px}
+  .adm-tabs button{flex:1}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .stat{padding:12px 14px;font-size:14px}
+  .stat b{font-size:22px}
+  .stat:last-child{grid-column:1/-1}
+  .scent{grid-template-columns:64px minmax(0,1fr);gap:14px 12px;padding:14px;align-items:center}
+  .scent > img,.scent > .ph{grid-row:auto;width:64px;height:80px}
+  .scent h3{margin:0}
+  .scent .body{grid-column:1/-1}
+  .fields{grid-template-columns:1fr 1fr}
+  .save .btn{flex:1 1 100%}
+  .tools .search{max-width:none}
+}
 </style>
 </head>
-<body class="light">
-<main id="main" class="wrap">
+<body class="adm">
+<main id="main" class="wrap adm">
   <div class="adm-head">
-    <a class="logo" href="index.html" style="align-items:flex-start"><span class="logo-ar">طَيف</span><span class="logo-en">TAYF</span></a>
-    <h1 style="margin:0;font-size:22px">لوحة الطلبات</h1>
-    <div style="display:flex;gap:8px"><button class="btn btn-outline" id="refresh" hidden>تحديث</button><button class="text-btn" id="logout" hidden>خروج</button></div>
+    <a class="logo" href="index.html"><span class="logo-en gold-text">TAYF</span><span class="logo-sub">Maison de Parfum</span></a>
+    <h1>لوحة التحكم</h1>
+    <div class="adm-acts"><button class="btn btn-outline" id="refresh" hidden>تحديث</button><button class="text-btn" id="logout" hidden>خروج</button></div>
   </div>
+  <nav class="adm-tabs" id="tabs" hidden aria-label="أقسام اللوحة">
+    <button type="button" data-tab="orders" aria-pressed="true">الطلبات</button>
+    <button type="button" data-tab="scents" aria-pressed="false">العطور</button>
+  </nav>
   <div id="app"></div>
 </main>
 <script src="assets/js/config.js"></script>

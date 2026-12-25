@@ -54,11 +54,16 @@
 
   /* ---------- المنتجات من شيت Google (لو متوصل) ---------- */
   function truthy(v) { return v === true || /^(true|yes|1|نعم|ايوه|أيوه|متاح)$/i.test(String(v == null ? "" : v).trim()); }
+  /* رقم من الشيت حتى لو مكتوب "1,200" أو بأرقام عربي */
+  function toNum(v) {
+    if (typeof v === "number") return v;
+    return Number(String(v == null ? "" : v).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[,٬\s]/g, "")) || 0;
+  }
   function fromRow(r) {
     if (!r || !r.id || !r.name_ar) return null;
     var sizes = [];
-    if (Number(r.price_50) > 0) sizes.push({ ml: 50, price: Number(r.price_50) });
-    if (Number(r.price_100) > 0) sizes.push({ ml: 100, price: Number(r.price_100) });
+    if (toNum(r.price_50) > 0) sizes.push({ ml: 50, price: toNum(r.price_50) });
+    if (toNum(r.price_100) > 0) sizes.push({ ml: 100, price: toNum(r.price_100) });
     if (!sizes.length) return null;
     return {
       id: String(r.id).trim(), nameAr: r.name_ar, nameEn: r.name_en || r.name_ar, meaningEn: r.meaning_en || "",
@@ -82,7 +87,7 @@
         var list = [];
         j.products.forEach(function (r) {
           if (String(r.id).trim() === "discovery-set") {
-            if (Number(r.price_50) > 0) DISC.price = Number(r.price_50);
+            if (toNum(r.price_50) > 0) DISC.price = toNum(r.price_50);
             if (r.available !== "" && r.available != null) DISC.available = truthy(r.available);
             return;
           }
@@ -96,7 +101,7 @@
 
   /* ---------- السلة ---------- */
   var CART_KEY = "tayf-cart";
-  function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
+  function getCart() { try { var c = JSON.parse(localStorage.getItem(CART_KEY)); return Array.isArray(c) ? c : []; } catch (e) { return []; } }
   function saveCart(c) { try { localStorage.setItem(CART_KEY, JSON.stringify(c)); } catch (e) {} updateCount(); renderCart(); }
   function addToCart(id, ml, qty) {
     var c = getCart(), f = null;
@@ -105,14 +110,14 @@
     saveCart(c); toast(t("cart.added"));
   }
   function lineInfo(item) {
-    if (item.id === DISC.id) return { name: lang === "ar" ? DISC.nameAr : DISC.nameEn, meta: t("disc.sample") + " × " + num(PRODUCTS.length), price: DISC.price, isSet: true };
+    if (item.id === DISC.id) return { name: lang === "ar" ? DISC.nameAr : DISC.nameEn, meta: t("disc.sample") + " × " + num(PRODUCTS.length), price: DISC.price, isSet: true, off: !DISC.available };
     var p = byId(item.id); if (!p) return null;
     var s = null; p.sizes.forEach(function (z) { if (z.ml === item.ml) s = z; }); s = s || p.sizes[0];
-    return { p: p, name: pname(p), meta: num(s.ml) + " " + t("p.ml"), price: s.price, ml: s.ml };
+    return { p: p, name: pname(p), meta: num(s.ml) + " " + t("p.ml"), price: s.price, ml: s.ml, off: !p.available };
   }
   function totals() {
     var sub = 0, count = 0;
-    getCart().forEach(function (it) { var i = lineInfo(it); if (i) { sub += i.price * it.qty; count += it.qty; } });
+    getCart().forEach(function (it) { var i = lineInfo(it); if (i && !i.off) { sub += i.price * it.qty; count += it.qty; } });
     var ship = typeof C.shippingFee === "number" ? C.shippingFee : null;
     return { sub: sub, ship: ship, total: sub + (ship || 0), count: count };
   }
@@ -157,7 +162,15 @@
   }
 
   /* ---------- اللوحات الجانبية (القائمة + السلة) ---------- */
-  var lastOpener = null, view = "cart", lastOrder = null;
+  var lastOpener = null, view = "cart", sending = false;
+  /* آخر طلب لسه ما اتبعتش على واتساب: بيفضل محفوظ علشان لو العميل قفل الشاشة بالغلط يلاقيه لما يفتح السلة */
+  var PEND_KEY = "tayf-pending", lastOrder = null;
+  try {
+    localStorage.removeItem("tayf-orders");
+    lastOrder = JSON.parse(localStorage.getItem(PEND_KEY));
+    if (lastOrder && !(Date.now() - new Date(lastOrder.date).getTime() < 3 * 864e5)) { lastOrder = null; localStorage.removeItem(PEND_KEY); }
+  } catch (e) { lastOrder = null; }
+  function setPending(o) { try { if (o) localStorage.setItem(PEND_KEY, JSON.stringify(o)); else localStorage.removeItem(PEND_KEY); } catch (e) {} }
   function ensurePanels() {
     if ($("#scrim")) return;
     var d = document.createElement("div");
@@ -176,7 +189,7 @@
   function openPanel(id, opener) {
     var p = $("#" + id); if (!p) return;
     lastOpener = opener || document.activeElement;
-    if (id === "cartPanel") { view = "cart"; renderCart(); } else renderMenu();
+    if (id === "cartPanel") { if (!sending) { view = lastOrder && !getCart().length ? "receipt" : "cart"; renderCart(); } } else renderMenu();
     p.hidden = false;
     requestAnimationFrame(function () { p.classList.add("open"); $("#scrim").classList.add("open"); });
     document.body.style.overflow = "hidden";
@@ -196,17 +209,17 @@
     var p = $("#cartPanel"); if (!p) return;
     if (view === "checkout") return renderCheckout();
     if (view === "receipt") return renderReceipt();
-    var items = getCart(), tt = totals(), body = "";
-    if (!items.length) body = '<p class="empty">' + t("cart.empty") + '</p><a class="btn btn-outline btn-block" href="shop.html">' + t("home.cta.shop") + "</a>";
+    var items = getCart(), tt = totals(), body = "", shown = items.filter(lineInfo).length;
+    if (!shown) body = '<p class="empty">' + t("cart.empty") + '</p><a class="btn btn-outline btn-block" href="shop.html">' + t("home.cta.shop") + "</a>";
     items.forEach(function (it, idx) {
       var i = lineInfo(it); if (!i) return;
       var thumb = i.isSet ? '<img src="' + SET_IMG + '" alt="">' : pimg(i.p);
       body += '<div class="line-item"><div class="line-thumb">' + thumb + "</div><div>" +
-        '<p class="line-name">' + esc(i.name) + '</p><p class="line-meta">' + esc(i.meta) + " · " + money(i.price) + "</p>" +
+        '<p class="line-name">' + esc(i.name) + '</p><p class="line-meta">' + esc(i.meta) + " · " + (i.off ? t("p.unavailable") : money(i.price)) + "</p>" +
         '<div class="qty"><button data-dec="' + idx + '" aria-label="' + t("cart.dec") + '">−</button><span>' + num(it.qty) + '</span><button data-inc="' + idx + '" aria-label="' + t("cart.inc") + '">+</button></div></div>' +
-        '<div style="text-align:end"><p style="margin:0">' + money(i.price * it.qty) + '</p><button class="remove" data-remove="' + idx + '">' + t("cart.remove") + "</button></div></div>";
+        '<div style="text-align:end"><p style="margin:0">' + (i.off ? "—" : money(i.price * it.qty)) + '</p><button class="remove" data-remove="' + idx + '">' + t("cart.remove") + "</button></div></div>";
     });
-    var foot = items.length ? '<div class="sum-row"><span>' + t("cart.subtotal") + "</span><span>" + money(tt.sub) + "</span></div>" +
+    var foot = tt.count ? '<div class="sum-row"><span>' + t("cart.subtotal") + "</span><span>" + money(tt.sub) + "</span></div>" +
       '<div class="sum-row"><span>' + t("cart.shipping") + "</span><span>" + (tt.ship == null ? t("cart.shipping.zone") : money(tt.ship)) + "</span></div>" +
       '<div class="sum-row total"><span>' + t("cart.total") + "</span><span>" + money(tt.total) + "</span></div>" +
       '<button class="btn btn-block" data-checkout>' + t("cart.checkout") + "</button>" : "";
@@ -244,7 +257,15 @@
   function readForm() {
     ["name", "phone", "gov", "address", "notes", "giftTo", "card"].forEach(function (k) { var el = $("#" + k); if (el) form[k] = el.value.trim(); });
     form.gift = !!($("#gift") && $("#gift").checked);
-    form.phone = form.phone.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\s-]/g, "");
+    form.phone = form.phone.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^\d+]/g, "").replace(/^(\+|00)?20(?=1\d{9}$)/, "0");
+  }
+  /* إعادة رسم السلة وهي مفتوحة من غير ما اللي العميل كتبه يضيع */
+  function refreshCart() {
+    if (sending || !$("#cartPanel") || $("#cartPanel").hidden) return;
+    if (view !== "checkout") return renderCart();
+    var a = document.activeElement, id = a && $("#cartPanel").contains(a) ? a.id : "";
+    readForm(); if (!totals().count) view = "cart";
+    renderCart(); if (id && $("#" + id)) $("#" + id).focus();
   }
   function validate() {
     var bad = [];
@@ -266,12 +287,15 @@
   }
   function submitOrder(e) {
     e.preventDefault();
+    if (sending) return;
     readForm();
     if (!validate()) return;
+    if (!totals().count) { view = "cart"; return renderCart(); }
+    sending = true;
     var btn = $("#coSubmit"); btn.disabled = true; btn.textContent = t("co.sending");
     var tt = totals();
     var items = getCart().map(function (it) {
-      var i = lineInfo(it); if (!i) return null;
+      var i = lineInfo(it); if (!i || i.off) return null;
       var nm = i.isSet || !i.p.nameAr || i.p.nameAr === i.name ? i.name : i.name + " (" + i.p.nameAr + ")";
       return { id: it.id, name: nm, size: i.isSet ? "set" : i.ml + "ml", qty: it.qty, price: i.price };
     }).filter(Boolean);
@@ -281,21 +305,19 @@
       gift: form.gift, giftTo: form.gift ? form.giftTo : "", card: form.gift ? form.card : "",
       items: items, subtotal: tt.sub, shipping: tt.ship, total: tt.total
     };
-    try {
-      var keep = JSON.parse(localStorage.getItem("tayf-orders") || "[]"); keep.unshift(order);
-      localStorage.setItem("tayf-orders", JSON.stringify(keep.slice(0, 10)));
-    } catch (er) {}
-    var done = function () {
-      lastOrder = order; saveCart([]);
+    var done = function (saved) {
+      sending = false; order.saved = !!saved; lastOrder = order; setPending(order); view = "receipt"; saveCart([]);
       form = { name: form.name, phone: form.phone, gov: form.gov, address: form.address, notes: "", gift: false, giftTo: "", card: "" };
-      view = "receipt"; renderCart();
+      if ($("#cartPanel").hidden) openPanel("cartPanel", $('[data-open="cart"]'));
     };
     if (!C.sheetUrl) return done();
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
     fetch(C.sheetUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "order", order: order }), signal: ctrl ? ctrl.signal : undefined })
-      .catch(function (er) { console.warn("TAYF: order not saved to sheet, WhatsApp still works", er); })
-      .then(function () { clearTimeout(timer); done(); });
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || "sheet"); return true; })
+      .catch(function (er) { console.warn("TAYF: order not saved to sheet, WhatsApp still works", er); return false; })
+      .then(function (saved) { clearTimeout(timer); done(saved); });
   }
   function orderMessage(o) {
     var lines = [t("wa.header"), t("wa.order") + ": " + o.id, "", t("wa.name") + ": " + o.name, t("wa.phone") + ": " + o.phone,
@@ -311,11 +333,11 @@
   }
   function renderReceipt() {
     var p = $("#cartPanel"), o = lastOrder; if (!o) { view = "cart"; return renderCart(); }
-    p.innerHTML = '<div class="panel-head"><h2 id="cartTitle">' + t("rc.title") + '</h2><button class="icon-btn" data-close aria-label="' + t("nav.close") + '">' + ICON_X + "</button></div>" +
+    p.innerHTML = '<div class="panel-head"><h2 id="cartTitle">' + t(o.saved ? "rc.title" : "rc.title.pending") + '</h2><button class="icon-btn" data-close aria-label="' + t("nav.close") + '">' + ICON_X + "</button></div>" +
       '<div class="panel-body" style="text-align:center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#D4AF6A" stroke-width="1.2" aria-hidden="true" style="margin:12px auto"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>' +
       '<p class="muted" style="margin:0">' + t("rc.number") + '</p><p class="receipt-no">' + esc(o.id) + "</p>" +
       '<p style="margin:0 0 8px">' + t("rc.next") + "</p></div>" +
-      '<div class="panel-foot"><a class="btn btn-block" href="' + waLink(orderMessage(o)) + '" target="_blank" rel="noopener">' + t("rc.wa") + "</a>" +
+      '<div class="panel-foot"><a class="btn btn-block" href="' + waLink(orderMessage(o)) + '" target="_blank" rel="noopener" data-wa-sent>' + t("rc.wa") + "</a>" +
       '<button class="text-btn" data-close>' + t("rc.done") + "</button></div>";
   }
 
@@ -533,7 +555,7 @@
   }
   function renderAll() {
     applyStatic(); renderHeader(); renderFooter(); renderMenu(); renderPage(); updateCount();
-    if ($("#cartPanel") && !$("#cartPanel").hidden) renderCart();
+    refreshCart();
     splitWords(); observe(); wireVideos();
     if (page === "home") { var hd = $("#site-header"); if (hd) hd.classList.toggle("is-solid", (window.scrollY || 0) > 40); }
   }
@@ -548,16 +570,28 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
+  /* الزرار اللي اتضغط بيتعاد رسمه: رجّع التركيز ليه علشان اللي بيستخدم الكيبورد أو قارئ الشاشة */
+  function refocus(el) {
+    if (document.contains(el)) return;
+    ["data-inc", "data-dec", "data-pqty", "data-mood", "data-gender", "data-add"].some(function (a) {
+      if (!el.hasAttribute(a)) return false;
+      var n = $all("[" + a + "]").filter(function (x) { return x.getAttribute(a) === el.getAttribute(a) && !x.disabled; })[0];
+      if (n) n.focus({ preventScroll: true });
+      return true;
+    });
+  }
+
   /* ---------- الضغطات ---------- */
   document.addEventListener("click", function (e) {
     var el = e.target.closest("button, a"); if (!el) return;
     var c, i;
+    if (el.hasAttribute("data-wa-sent")) { lastOrder.sent = true; setPending(null); return; }
     if (el.hasAttribute("data-add")) {
       var qty = Number(el.getAttribute("data-qty")) || 1;
       addToCart(el.getAttribute("data-add"), Number(el.getAttribute("data-ml")) || 0, qty);
       if (page === "product") { pdpState.qty = 1; pageProduct(); }
     } else if (el.hasAttribute("data-open")) { openPanel(el.getAttribute("data-open") === "cart" ? "cartPanel" : "menuPanel", el); }
-    else if (el.hasAttribute("data-close")) { closePanels(); }
+    else if (el.hasAttribute("data-close")) { if (view === "receipt" && lastOrder && (lastOrder.sent || lastOrder.saved)) { lastOrder = null; setPending(null); } closePanels(); }
     else if (el.hasAttribute("data-lang")) { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("tayf-lang", lang); } catch (er) {} renderAll(); var lb = $("[data-lang]"); if (lb) lb.focus(); }
     else if (el.hasAttribute("data-inc") || el.hasAttribute("data-dec")) {
       c = getCart(); i = Number(el.getAttribute(el.hasAttribute("data-inc") ? "data-inc" : "data-dec"));
@@ -574,13 +608,24 @@
     else if (el.hasAttribute("data-quiz-reset")) { quiz = { step: 0, answers: [] }; pageQuiz(); }
     else if (el.id === "discAdd") { addToCart(DISC.id, 0, 1); }
     else return;
-    observe();
+    observe(); refocus(el);
     if (el.tagName === "A" && el.hasAttribute("data-open")) e.preventDefault();
   });
   document.addEventListener("change", function (e) { if (e.target.id === "sort") { shopState.sort = e.target.value; pageShop(); observe(); } });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $(".panel.open")) closePanels(); });
+  document.addEventListener("keydown", function (e) { 
+    var p = $(".panel.open"); if (!p) return;
+    if (e.key === "Escape") return closePanels();
+    if (e.key !== "Tab") return;
+    /* التنقل بالكيبورد يفضل جوه اللوحة المفتوحة */
+    var f = $all("a[href], button:not([disabled]), input, select, textarea", p).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var a = document.activeElement, first = f[0], last = f[f.length - 1];
+    if (!p.contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
   document.addEventListener("click", function (e) { if (e.target.id === "scrim") closePanels(); });
-  window.addEventListener("storage", function (e) { if (e.key === CART_KEY) { updateCount(); renderCart(); } });
+  window.addEventListener("storage", function (e) { if (e.key === CART_KEY) { updateCount(); refreshCart(); } });
 
   /* ---------- الفيديوهات: تشتغل لما تظهر وتقف لما تختفي ---------- */
   var vio = null;

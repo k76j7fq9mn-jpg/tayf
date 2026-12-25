@@ -53,7 +53,7 @@ window.TAYF_I18N = {
     "co.pay": "طريقة الدفع: الدفع عند الاستلام", "co.required": "الخانة دي مطلوبة",
     "co.confirm": "تأكيد الطلب", "co.back": "رجوع للسلة", "co.sending": "لحظة…",
 
-    "rc.title": "طلبك اتسجل", "rc.number": "رقم الطلب",
+    "rc.title": "طلبك اتسجل", "rc.title.pending": "فاضل خطوة واحدة", "rc.number": "رقم الطلب",
     "rc.next": "آخر خطوة: ابعت الطلب على واتساب علشان نأكده معاك ونحدد ميعاد التوصيل.",
     "rc.wa": "ابعت الطلب على واتساب", "rc.done": "تمام",
 
@@ -162,7 +162,7 @@ window.TAYF_I18N = {
     "co.pay": "Payment: cash on delivery", "co.required": "This field is required",
     "co.confirm": "Confirm order", "co.back": "Back to cart", "co.sending": "One moment…",
 
-    "rc.title": "Your order is saved", "rc.number": "Order number",
+    "rc.title": "Your order is saved", "rc.title.pending": "One last step", "rc.number": "Order number",
     "rc.next": "Last step: send the order on WhatsApp so we can confirm it and schedule delivery.",
     "rc.wa": "Send order on WhatsApp", "rc.done": "Done",
 
