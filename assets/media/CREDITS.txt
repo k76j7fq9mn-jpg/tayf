@@ -20,5 +20,18 @@ p-jasmin.jpg                        34677051   https://www.pexels.com/photo/3467
 p-vanille.jpg                       14381803   https://www.pexels.com/photo/14381803/
 bg-marble.jpg                       8350474    https://www.pexels.com/photo/8350474/
 bg-goldfluid.jpg                    6141905    https://www.pexels.com/photo/6141905/
+day-silk.mp4 / day-silk.jpg         7430072    https://www.pexels.com/video/7430072/
+day-bottle.mp4 / day-bottle.jpg     8447669    https://www.pexels.com/video/8447669/
+act-citrus.mp4 / act-citrus.jpg     7686982    https://www.pexels.com/video/7686982/
+act-petals.mp4 / act-petals.jpg     6965608    https://www.pexels.com/video/6965608/
+act-oud.mp4 / act-oud.jpg           8319108    https://www.pexels.com/video/8319108/
+sun.mp4 / sun.jpg                   5732088    https://www.pexels.com/video/5732088/
+sparks.mp4 / sparks.jpg             5155376    https://www.pexels.com/video/5155376/
+ink.mp4 / ink.jpg                   3051356    https://www.pexels.com/video/3051356/
+vials.mp4 / vials.jpg               8447657    https://www.pexels.com/video/8447657/
+rosewater.mp4 / rosewater.jpg       6965684    https://www.pexels.com/video/6965684/
+cream-silk.mp4 / cream-silk.jpg     7677255    https://www.pexels.com/video/7677255/
+wrist.mp4 / wrist.jpg               4154241    https://www.pexels.com/video/4154241/
+petals.mp4 / petals.jpg             7234121    https://www.pexels.com/video/7234121/
 
 اتنزلت يوم 2026-12-25. لما تصوّر زجاجاتك الحقيقية، بدّل الصور دي بصورك.

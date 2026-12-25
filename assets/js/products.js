@@ -1,4 +1,4 @@
-/* عطور طَيف — دي أمثلة لحد ما تحط العطور الحقيقية.
+/* عطور طَيف
    لو ربطت شيت Google، الموقع بيقرا المنتجات من الشيت ويتجاهل الملف ده.
    nameEn: الاسم الأوروبي (بيتكتب كبير)  ·  nameAr: معناه بالعربي (بيتكتب تحته)  ·  meaningEn: معناه بالإنجليزي
    mood: calm هادي | warm دافي | fresh فريش | night ليلي
@@ -34,7 +34,7 @@ window.TAYF_PRODUCTS = [
     base: { ar: "فانيليا مدخنة · صندل", en: "Smoked vanilla · Sandalwood" },
     longevity: 5, sillage: 4,
     sizes: [{ ml: 50, price: 1100 }, { ml: 100, price: 1650 }],
-    img: "assets/media/p-sultan.jpg", focus: "38% 50%",
+    img: "assets/media/p-sultan.jpg", video: "assets/media/act-oud.mp4", focus: "38% 50%",
     color: "#8A5A35", layerWith: "ambre-soie", featured: true, available: true
   },
   {
@@ -48,7 +48,7 @@ window.TAYF_PRODUCTS = [
     base: { ar: "راتنج · مسك", en: "Resin · Musk" },
     longevity: 4, sillage: 3,
     sizes: [{ ml: 50, price: 1000 }, { ml: 100, price: 1500 }],
-    img: "assets/media/p-bois.jpg",
+    img: "assets/media/p-bois.jpg", video: "assets/media/sun.mp4",
     color: "#B08A4E", layerWith: "jasmin-or", featured: false, available: true
   },
   {
@@ -76,7 +76,7 @@ window.TAYF_PRODUCTS = [
     base: { ar: "عود خفيف · مسك", en: "Soft oud · Musk" },
     longevity: 4, sillage: 4,
     sizes: [{ ml: 50, price: 1050 }, { ml: 100, price: 1550 }],
-    img: "assets/media/p-rose.jpg", focus: "24% 50%",
+    img: "assets/media/p-rose.jpg", video: "assets/media/rosewater.mp4", focus: "24% 50%",
     color: "#D9B7B0", layerWith: "oud-fume", featured: true, available: true
   },
   {
@@ -90,7 +90,7 @@ window.TAYF_PRODUCTS = [
     base: { ar: "مسك أبيض · خشب الكشمير", en: "White musk · Cashmere wood" },
     longevity: 3, sillage: 3,
     sizes: [{ ml: 50, price: 950 }, { ml: 100, price: 1450 }],
-    img: "assets/media/p-jasmin.jpg",
+    img: "assets/media/p-jasmin.jpg", video: "assets/media/petals.mp4",
     color: "#E8DFC8", layerWith: "vanille-celeste", featured: false, available: true
   },
   {
@@ -104,7 +104,7 @@ window.TAYF_PRODUCTS = [
     base: { ar: "تونكا · كراميل", en: "Tonka · Caramel" },
     longevity: 4, sillage: 4,
     sizes: [{ ml: 50, price: 1000 }, { ml: 100, price: 1500 }],
-    img: "assets/media/p-vanille.jpg",
+    img: "assets/media/p-vanille.jpg", video: "assets/media/cream-silk.mp4",
     color: "#D8C3A0", layerWith: "jasmin-or", featured: false, available: true
   },
   {
@@ -123,10 +123,10 @@ window.TAYF_PRODUCTS = [
   }
 ];
 
-/* طقم التجربة: عينات صغيرة من كل العطور */
+/* طقم الاكتشاف: عينات صغيرة من كل العطور */
 window.TAYF_DISCOVERY = {
   id: "discovery-set",
-  nameAr: "طقم التجربة", nameEn: "Discovery Set",
+  nameAr: "طقم الاكتشاف", nameEn: "Discovery Set",
   descAr: "عينة ٢ مل من كل عطر في علبة واحدة. جرّب براحتك في البيت، واختار عطرك وإنت متأكد.",
   descEn: "A 2 ml sample of every scent in one box. Try them at home and choose with confidence.",
   price: 350,

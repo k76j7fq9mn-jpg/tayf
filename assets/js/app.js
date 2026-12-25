@@ -39,7 +39,7 @@
   var MOOD_COLORS = { calm: "#D9D2C5", warm: "#C9A27E", fresh: "#A9B5A0", night: "#4A4038" };
 
   /* ---------- صور العطور ---------- */
-  var SET_IMG = "assets/media/p-sultan.jpg";
+  var SET_IMG = "assets/media/vials.jpg";
   function pimg(p, eager) {
     if (p && p.img) return '<img src="' + esc(p.img) + '" alt=""' + (eager ? "" : ' loading="lazy"') + ' decoding="async"' +
       (p.focus ? ' style="object-position:' + esc(p.focus) + '"' : "") + ">";
@@ -127,7 +127,40 @@
   var NAV = [["shop.html", "nav.shop", "shop"], ["quiz.html", "nav.quiz", "quiz"], ["discovery.html", "nav.discovery", "discovery"], ["story.html", "nav.story", "story"]];
   var ICON_BAG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
   var ICON_MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>';
+  var ICON_SUN = '<svg class="ic-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>';
+  var ICON_MOON = '<svg class="ic-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>';
   var ICON_X = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  /* ---------- الوضع النهاري والليلي ---------- */
+  var root = document.documentElement;
+  function isLight() { return root.getAttribute("data-theme") === "light"; }
+  function themeLabel() { return t(isLight() ? "theme.toNight" : "theme.toDay"); }
+  function paintTheme() {
+    var m = $('meta[name="theme-color"]'); if (m) m.content = isLight() ? "#F8F3EA" : "#0A0908";
+    var b = $("[data-theme-toggle]"); if (b) { b.setAttribute("aria-label", themeLabel()); b.title = themeLabel(); }
+    $all("[data-set-theme]").forEach(function (x) { x.setAttribute("aria-pressed", String((x.getAttribute("data-set-theme") === "light") === isLight())); });
+  }
+  function setTheme(light, from) {
+    if (light === isLight()) return;
+    function apply() {
+      if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("tayf-theme", light ? "light" : "dark"); } catch (e) {}
+      /* فيديوهات الوضع القديم تقف، والجديد يشتغل لو ظاهر */
+      if (vio) $all("video[data-wired]").forEach(function (v) { var b = v.getBoundingClientRect(); vio.unobserve(v); vio.observe(v); if (!b.width) v.pause(); else if (b.top < innerHeight && b.bottom > 0) playSafe(v); });
+      paintTheme();
+    }
+    if (reduceMotion || !document.startViewTransition || !from) return apply();
+    /* النور بيتفتح دايرة من مكان الزرار */
+    var r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add("theme-vt");
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      root.animate({ clipPath: ["circle(0 at " + x + "px " + y + "px)", "circle(" + R + "px at " + x + "px " + y + "px)"] },
+        { duration: 900, easing: "cubic-bezier(.6,0,.2,1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () {});
+    vt.finished.catch(function () {}).then(function () { root.classList.remove("theme-vt"); });
+  }
 
   function renderHeader() {
     var h = $("#site-header"); if (!h) return;
@@ -136,13 +169,12 @@
     }).join("");
     h.innerHTML =
       '<a class="skip" href="#main">' + (lang === "ar" ? "انتقل للمحتوى" : "Skip to content") + "</a>" +
-      (C.demoMode ? '<p class="bar demo" style="margin:0">' + t("bar.demo") + "</p>" : "") +
       '<p class="bar" style="margin:0">' + t("bar.cod") + "</p>" +
       '<div class="wrap"><nav class="nav" aria-label="' + (lang === "ar" ? "القائمة الرئيسية" : "Main") + '">' +
       '<div style="display:flex;align-items:center;gap:8px"><button class="icon-btn menu-btn" data-open="menu" aria-label="' + t("nav.menu") + '">' + ICON_MENU + "</button>" +
       '<div class="nav-links">' + links + "</div></div>" +
       '<a class="logo" href="index.html" aria-label="' + esc(brand()) + " — " + t("nav.home") + '"><span class="logo-en gold-text">' + esc(C.brandEn) + '</span><span class="logo-sub">Maison de Parfum</span></a>' +
-      '<div class="nav-actions"><button class="lang-btn" data-lang aria-label="' + t("lang.label") + '">' + t("lang.switch") + "</button>" +
+      '<div class="nav-actions"><button class="icon-btn theme-btn" data-theme-toggle aria-label="' + themeLabel() + '" title="' + themeLabel() + '">' + ICON_SUN + ICON_MOON + '</button><button class="lang-btn" data-lang aria-label="' + t("lang.label") + '">' + t("lang.switch") + "</button>" +
       '<button class="icon-btn" data-open="cart" aria-label="' + t("nav.cart") + '">' + ICON_BAG + '<span class="cart-count" id="cartCount" aria-live="polite"></span></button></div>' +
       "</nav></div>";
   }
@@ -355,7 +387,7 @@
     var btn = p.available ? '<button class="btn btn-outline" data-add="' + esc(p.id) + '" data-ml="' + p.sizes[0].ml + '">' + t("p.addToCart") + "</button>"
       : '<button class="btn btn-outline" disabled>' + t("p.unavailable") + "</button>";
     return '<article class="card reveal" style="--d:' + ((i || 0) % 4) * 0.08 + 's"' + (p.video ? ' data-video="' + esc(p.video) + '"' : "") + ">" +
-      '<div class="card-media"><a class="cover" href="' + href + '" tabindex="-1" aria-hidden="true">' + pimg(p) + "</a>" +
+      '<div class="card-media is-night"><a class="cover" href="' + href + '" tabindex="-1" aria-hidden="true">' + pimg(p) + "</a>" +
       '<span class="shine" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span><span class="card-badge" aria-hidden="true">' + badge(p) + "</span>" +
       '<div class="card-name"><h3><a href="' + href + '">' + esc(pname(p)) + '</a></h3><span class="ar">' + esc(palt(p)) + "</span></div></div>" +
       '<div class="card-body"><p class="notes"><span class="tag"><span class="dot" style="background:' + (MOOD_COLORS[p.mood] || "#ccc") + '"></span>' + t("mood." + p.mood) + "</span> · " + esc(L(p.heart)) + "</p>" +
@@ -438,7 +470,7 @@
     }).join("");
     var more = PRODUCTS.filter(function (x) { return x.id !== p.id; }).sort(function (a, b) { return (b.mood === p.mood) - (a.mood === p.mood); }).slice(0, 4);
     var oldFrame = root.querySelector('.pdp-frame[data-id="' + p.id + '"]');
-    var frame = '<div class="pdp-frame" data-id="' + esc(p.id) + '">' + pimg(p, true) +
+    var frame = '<div class="pdp-frame is-night" data-id="' + esc(p.id) + '">' + pimg(p, true) +
       (p.video && !reduceMotion ? '<video muted loop playsinline autoplay preload="metadata"' + (p.img ? ' poster="' + esc(p.img) + '"' : "") + ' aria-hidden="true"><source src="' + esc(p.video) + '" type="video/mp4"></video>' : "") +
       '<span class="card-badge" aria-hidden="true">' + badge(p) + "</span></div>";
     root.innerHTML =
@@ -556,7 +588,7 @@
   function renderAll() {
     applyStatic(); renderHeader(); renderFooter(); renderMenu(); renderPage(); updateCount();
     refreshCart();
-    splitWords(); observe(); wireVideos();
+    splitWords(); observe(); wireVideos(); paintTheme();
     if (page === "home") { var hd = $("#site-header"); if (hd) hd.classList.toggle("is-solid", (window.scrollY || 0) > 40); }
   }
   var io = null;
@@ -585,6 +617,8 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest("button, a"); if (!el) return;
     var c, i;
+    if (el.hasAttribute("data-theme-toggle")) { setTheme(!isLight(), el); return; }
+    if (el.hasAttribute("data-set-theme")) { setTheme(el.getAttribute("data-set-theme") === "light", el); return; }
     if (el.hasAttribute("data-wa-sent")) { lastOrder.sent = true; setPending(null); return; }
     if (el.hasAttribute("data-add")) {
       var qty = Number(el.getAttribute("data-qty")) || 1;
@@ -630,14 +664,11 @@
   /* ---------- الفيديوهات: تشتغل لما تظهر وتقف لما تختفي ---------- */
   var vio = null;
   function wireVideos() {
-    var hv = $("#heroVideo");
-    if (hv && !hv.hasAttribute("data-autoplay")) {
-      if (!reduceMotion) {
-        var small = window.innerWidth < 760 && hv.getAttribute("data-small");
-        if (small) { hv.querySelector("source").src = small; hv.load(); }
-      }
-      hv.setAttribute("data-autoplay", "");
-    }
+    if (window.innerWidth < 760) $all("video[data-small]").forEach(function (v) {
+      v.querySelector("source").src = v.getAttribute("data-small"); v.removeAttribute("data-small");
+      if (v.hasAttribute("data-small-poster")) v.poster = v.getAttribute("data-small-poster");
+      v.load();
+    });
     var vids = $all("video[data-autoplay]:not([data-wired])");
     vids.forEach(function (v) { v.setAttribute("data-wired", ""); });
     if (reduceMotion) { vids.forEach(function (v) { v.pause(); v.removeAttribute("autoplay"); }); return; }
@@ -684,7 +715,7 @@
         var p = parts[k]; p.x += p.vx; p.y += p.vy; p.tw += 0.025;
         if (p.y < -10) { parts[k] = spawn(false); continue; }
         ctx.globalAlpha = p.a * (0.55 + 0.45 * Math.sin(p.tw));
-        ctx.fillStyle = "#EFCF8A"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        ctx.fillStyle = isLight() ? "#B07F2C" : "#EFCF8A"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       }
       ctx.globalAlpha = 1;
       requestAnimationFrame(frame);
@@ -709,7 +740,7 @@
   /* ---------- جولة ٢: العناوين كلمة كلمة · كروت 3D · المؤشر الدهبي · الافتتاحية ---------- */
   /* شبكة أمان: لو الحركة اتأخرت لأي سبب، العنوان يثبت واضح بعد ما وقتها يخلص */
   function settle(el) { var n = el.querySelectorAll(".w").length; setTimeout(function () { el.classList.add("settled"); }, n * 70 + 1300); }
-  var SPLIT_SEL = ".sec-head h2, .film blockquote, .spot-info h2, .disc-info h2, .gift-in h2, .marble h2, .page-hero h1, .q-title, .q-best";
+  var SPLIT_SEL = ".sec-head h2, .film blockquote, .spot-info h2, .disc-info h2, .gift-in h2, .marble h2, .page-hero h1, .jr-text h2, .q-title, .q-best";
   function splitWords() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     $all(SPLIT_SEL).forEach(function (el) {
@@ -754,10 +785,32 @@
     setTimeout(function () { if (ic.parentNode) ic.remove(); }, 4200);
   }
 
+  /* رحلة العطر: ٣ فصول بيتبدلوا مع السكرول، والفيديو الظاهر بس هو اللي شغال */
+  function journey() {
+    var sec = $("#journey"); if (!sec) return;
+    var vids = $all(".jr-v", sec), steps = $all(".jr-step", sec), cur = -1, near = false, ticking = false;
+    if (reduceMotion) { sec.classList.add("jr-static"); return; }
+    function upd() {
+      ticking = false;
+      var r = sec.getBoundingClientRect(), run = Math.max(1, r.height - innerHeight), p = Math.max(0, Math.min(1, -r.top / run));
+      var vis = r.top < innerHeight * 1.2 && r.bottom > -innerHeight * 0.2;
+      sec.style.setProperty("--p", p.toFixed(4));
+      var i = Math.min(2, Math.floor(p * 3));
+      if (i === cur && vis === near) return;
+      cur = i; near = vis;
+      vids.forEach(function (v, k) { v.classList.toggle("on", k === i); if (vis && k === i) playSafe(v); else v.pause(); });
+      steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+      if (vis && vids[i + 1]) vids[i + 1].preload = "auto";
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  }
+
   /* ---------- البداية ---------- */
   ensurePanels();
   renderAll();
-  if (page === "home") { goldDust(); homeScroll(); introCurtain(); }
+  if (page === "home") { goldDust(); homeScroll(); introCurtain(); journey(); }
   tiltCards();
   loadProducts().then(function () { if (C.sheetUrl) renderAll(); });
 })();

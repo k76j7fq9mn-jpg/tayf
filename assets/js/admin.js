@@ -122,7 +122,7 @@
   }
   function scentCard(r, i) {
     var id = String(r.id).trim(), isSet = id === "discovery-set";
-    var title = isSet ? '<span>طقم التجربة</span>' : '<span class="latin">' + esc(r.name_en || r.name_ar) + "</span>" + (r.name_ar && r.name_en ? ' <span class="muted">· ' + esc(r.name_ar) + "</span>" : "");
+    var title = isSet ? '<span>طقم الاكتشاف</span>' : '<span class="latin">' + esc(r.name_en || r.name_ar) + "</span>" + (r.name_ar && r.name_en ? ' <span class="muted">· ' + esc(r.name_ar) + "</span>" : "");
     var img = r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy">' : '<span class="ph" aria-hidden="true"></span>';
     var avail = r.available === "" || r.available == null ? true : yes(r.available);
     return '<form class="scent adm" data-i="' + i + '" novalidate>' + img + "<h3>" + title + '</h3><div class="body">' +
